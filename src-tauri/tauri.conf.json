@@ -1,0 +1,68 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Vaulted",
+  "version": "0.1.0",
+  "identifier": "com.vaulted.app",
+  "build": {
+    "frontendDist": "../frontend/dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npm --prefix ../frontend run dev",
+    "beforeBuildCommand": "npm --prefix ../frontend run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Vaulted",
+        "width": 315,
+        "height": 580,
+        "visible": false,
+        "decorations": false,
+        "devtools": false,
+        "resizable": false,
+        "center": true,
+        "skipTaskbar": true,
+        "minWidth": 315,
+        "minHeight": 580,
+        "maxWidth": 315,
+        "maxHeight": 580,
+        "fullscreen": false,
+        "incognito": true,
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,AutofillServerCommunication,OptimizationHints,MediaRouter --disable-background-networking --disable-component-update --disable-default-apps --disable-sync --disable-breakpad --metrics-recording-only --no-first-run --password-store=basic"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' https://api.coingecko.com https://mempool.space https://api.etherscan.io https://api.mainnet-beta.solana.com https://api.blockcypher.com https://cloudflare-eth.com https://api.kraken.com https://sideshift.ai; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; script-src 'self';"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "publisher": "Vaulted",
+    "homepage": "https://github.com/vinkada/vaulted-wallet",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "allowDowngrades": false,
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "installMode": "currentUser",
+        "languages": [
+          "English"
+        ],
+        "displayLanguageSelector": false,
+        "compression": "lzma"
+      }
+    }
+  }
+}

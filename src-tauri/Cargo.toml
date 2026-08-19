@@ -1,0 +1,48 @@
+[package]
+name = "app"
+version = "0.1.0"
+description = "Vaulted desktop wallet"
+authors = ["Vaulted"]
+license = "Proprietary"
+repository = "https://github.com/vinkada/vaulted-wallet"
+edition = "2021"
+rust-version = "1.77.2"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.5.6", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+tauri = { version = "2.10.3", features = ["tray-icon"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-shell = "2"
+zeroize = "1"
+vaulted-core = { path = "../vaulted-core" }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "socks"] }
+futures = { version = "0.3", default-features = false, features = ["std", "async-await"] }
+argon2 = "0.5"
+aes-gcm = "0.10"
+rand = "0.9"
+zip = { version = "2.2.0", default-features = false, features = ["deflate"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+urlencoding = "2.1"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+hex = "0.4"
+sha2 = "0.10"
+sha3 = "0.10"
+solana-program = "2"
+base64 = "0.22"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
